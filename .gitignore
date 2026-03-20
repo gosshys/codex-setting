@@ -1,0 +1,17 @@
+auth.json
+cache
+config.toml.bak.codex-agent
+history.jsonl
+log
+logs*
+models_cache.json
+tmp
+vendor_imports
+version.json
+sessions
+shell_snapshots
+skills
+sqlite
+*sqlite
+.codex-global-state.json
+.personality_migration

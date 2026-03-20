@@ -1,0 +1,101 @@
+profile = "planner_loop"
+
+model = "gpt-5.3-codex"
+model_reasoning_effort = "medium"
+review_model = "gpt-5.3-codex"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+sandbox_mode = "workspace-write"
+plan_mode_reasoning_effort = "medium"
+
+developer_instructions = """
+会話・説明は常に日本語で出力してください。
+ただしコード、コマンド、URL、ヘッダー名、設定キー名は英語のままにしてください。
+"""
+personality = "pragmatic"
+
+[sandbox_workspace_write]
+network_access = false
+
+[agents]
+max_threads = 1
+max_depth = 1
+job_max_runtime_seconds = 7200
+
+[agents.implementer]
+description = "Implementation-only coding agent. Follow the approved ExecPlan, make code changes, run relevant tests, and report results back to the parent. Do not commit or push until the parent explicitly says the review passed."
+config_file = "/Users/gosshys/.codex/roles/implementer.toml"
+nickname_candidates = ["Implementer", "Builder"]
+
+[profiles.planner_loop]
+model = "gpt-5.3-codex"
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+sandbox_mode = "workspace-write"
+plan_mode_reasoning_effort = "medium"
+
+[projects."/Users/gosshys/IdeaProjects/mtrd"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/IdeaProjects/jpx-test"]
+trust_level = "trusted"
+
+[projects."/private/tmp"]
+trust_level = "untrusted"
+
+[projects."/Users/gosshys/IdeaProjects/j-quants-mcp"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/IdeaProjects"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/IdeaProjects/newsclips"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/IdeaProjects/newsclips-mcp"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/Downloads"]
+trust_level = "untrusted"
+
+[projects."/Users/gosshys/IdeaProjects/codexw"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/IdeaProjects/stock-memo"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/IdeaProjects/toushi"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/dev/stock-scrape"]
+trust_level = "trusted"
+
+[projects."/Users/gosshys/IdeaProjects/codex"]
+trust_level = "trusted"
+
+[notice]
+hide_rate_limit_model_nudge = true
+
+[notice.model_migrations]
+"gpt-5.1-codex-max" = "gpt-5.2-codex"
+"gpt-5.3-codex" = "gpt-5.4"
+
+[features]
+apps = true
+multi_agent = true
+prevent_idle_sleep = true
+js_repl = true
+
+#[mcp_servers.jquants-doc]
+#command = "uvx"
+#args = ["j-quants-doc-mcp"]
+
+#[mcp_servers.jquants-local]
+#command = "uv"
+#args = ["run", "-m", "j_quants_mcp.mcp_server"]
+
+#[mcp_servers.newsclips]
+#startup_timeout_sec = 60
+#command = "uv"
+#args = ["--directory", "/Users/gosshys/IdeaProjects/newsclips-mcp", "run", "newsclips-mcp"]
